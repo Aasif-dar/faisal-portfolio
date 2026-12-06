@@ -1,0 +1,62 @@
+{
+  "miraas": {
+    "src": "/images/clients/miraas.png",
+    "width": 386,
+    "height": 320
+  },
+  "shahjee-emporium": {
+    "src": "/images/clients/shahjee-emporium.png",
+    "width": 370,
+    "height": 320
+  },
+  "craft-india": {
+    "src": "/images/clients/craft-india.png",
+    "width": 812,
+    "height": 274
+  },
+  "cemtac": {
+    "src": "/images/clients/cemtac.png",
+    "width": 874,
+    "height": 281
+  },
+  "brixley": {
+    "src": "/images/clients/brixley.png",
+    "width": 622,
+    "height": 320
+  },
+  "aw-designs": {
+    "src": "/images/clients/aw-designs.png",
+    "width": 360,
+    "height": 320
+  },
+  "perfect-vision": {
+    "src": "/images/clients/perfect-vision.png",
+    "width": 679,
+    "height": 314
+  },
+  "ujala-cygnus": {
+    "src": "/images/clients/ujala-cygnus.png",
+    "width": 960,
+    "height": 236
+  },
+  "travel-connection": {
+    "src": "/images/clients/travel-connection.png",
+    "width": 647,
+    "height": 184
+  },
+  "deli-france": {
+    "src": "/images/clients/deli-france.png",
+    "width": 319,
+    "height": 320
+  },
+  "walnut-tree": {
+    "src": "/images/clients/walnut-tree.png",
+    "width": 449,
+    "height": 300
+  },
+  "jamkash": {
+    "src": "/images/clients/jamkash.png",
+    "width": 919,
+    "height": 319
+  }
+}

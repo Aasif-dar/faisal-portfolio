@@ -1,0 +1,519 @@
+{
+  "miraas/01": {
+    "src": "/images/work/miraas/miraas-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#5c493e"
+  },
+  "miraas/02": {
+    "src": "/images/work/miraas/miraas-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#602033"
+  },
+  "miraas/03": {
+    "src": "/images/work/miraas/miraas-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#664f3b"
+  },
+  "miraas/04": {
+    "src": "/images/work/miraas/miraas-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#846551"
+  },
+  "shahjee-emporium/01": {
+    "src": "/images/work/shahjee-emporium/shahjee-emporium-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#312c2c"
+  },
+  "shahjee-emporium/02": {
+    "src": "/images/work/shahjee-emporium/shahjee-emporium-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#6b6361"
+  },
+  "shahjee-emporium/03": {
+    "src": "/images/work/shahjee-emporium/shahjee-emporium-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a09e94"
+  },
+  "shahjee-emporium/04": {
+    "src": "/images/work/shahjee-emporium/shahjee-emporium-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#6f5744"
+  },
+  "the-carpet-house/01": {
+    "src": "/images/work/the-carpet-house/the-carpet-house-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#3b2f1e"
+  },
+  "the-carpet-house/02": {
+    "src": "/images/work/the-carpet-house/the-carpet-house-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#beab97"
+  },
+  "the-carpet-house/03": {
+    "src": "/images/work/the-carpet-house/the-carpet-house-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#69615a"
+  },
+  "craft-india/01": {
+    "src": "/images/work/craft-india/craft-india-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a29087"
+  },
+  "craft-india/02": {
+    "src": "/images/work/craft-india/craft-india-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#8c7f73"
+  },
+  "craft-india/03": {
+    "src": "/images/work/craft-india/craft-india-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#bab2aa"
+  },
+  "a-and-c/01": {
+    "src": "/images/work/a-and-c/a-and-c-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#b3a58f"
+  },
+  "a-and-c/02": {
+    "src": "/images/work/a-and-c/a-and-c-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#9a846e"
+  },
+  "a-and-c/03": {
+    "src": "/images/work/a-and-c/a-and-c-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#bb9f81"
+  },
+  "aijaz-furnishers/01": {
+    "src": "/images/work/aijaz-furnishers/aijaz-furnishers-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#5e5f49"
+  },
+  "aijaz-furnishers/02": {
+    "src": "/images/work/aijaz-furnishers/aijaz-furnishers-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#545747"
+  },
+  "aijaz-furnishers/03": {
+    "src": "/images/work/aijaz-furnishers/aijaz-furnishers-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#867857"
+  },
+  "cemtac/01": {
+    "src": "/images/work/cemtac/cemtac-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#776d68"
+  },
+  "cemtac/02": {
+    "src": "/images/work/cemtac/cemtac-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a07d71"
+  },
+  "cemtac/03": {
+    "src": "/images/work/cemtac/cemtac-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#969398"
+  },
+  "cemtac/04": {
+    "src": "/images/work/cemtac/cemtac-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#c0c4c9"
+  },
+  "kommerling/01": {
+    "src": "/images/work/kommerling/kommerling-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#b0b3a4"
+  },
+  "kommerling/02": {
+    "src": "/images/work/kommerling/kommerling-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#e5e0cd"
+  },
+  "kommerling/03": {
+    "src": "/images/work/kommerling/kommerling-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a9a69a"
+  },
+  "kommerling/04": {
+    "src": "/images/work/kommerling/kommerling-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a6ab9f"
+  },
+  "brixley/01": {
+    "src": "/images/work/brixley/brixley-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#bfb09f"
+  },
+  "brixley/02": {
+    "src": "/images/work/brixley/brixley-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#b8b1a2"
+  },
+  "brixley/03": {
+    "src": "/images/work/brixley/brixley-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a9a6a0"
+  },
+  "brixley/04": {
+    "src": "/images/work/brixley/brixley-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#988d83"
+  },
+  "aw-designs/01": {
+    "src": "/images/work/aw-designs/aw-designs-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#bec1bd"
+  },
+  "aw-designs/02": {
+    "src": "/images/work/aw-designs/aw-designs-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#bfbbb6"
+  },
+  "aw-designs/03": {
+    "src": "/images/work/aw-designs/aw-designs-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#c9c9c7"
+  },
+  "aw-designs/04": {
+    "src": "/images/work/aw-designs/aw-designs-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#90867a"
+  },
+  "perfect-vision/01": {
+    "src": "/images/work/perfect-vision/perfect-vision-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#bdd4de"
+  },
+  "perfect-vision/02": {
+    "src": "/images/work/perfect-vision/perfect-vision-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#d4d2ce"
+  },
+  "perfect-vision/03": {
+    "src": "/images/work/perfect-vision/perfect-vision-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#889397"
+  },
+  "perfect-vision/04": {
+    "src": "/images/work/perfect-vision/perfect-vision-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#53979f"
+  },
+  "perfect-vision/05": {
+    "src": "/images/work/perfect-vision/perfect-vision-05.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#d1d7d8"
+  },
+  "perfect-vision/06": {
+    "src": "/images/work/perfect-vision/perfect-vision-06.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#b2b1a8"
+  },
+  "dr-junaid-khurshid/01": {
+    "src": "/images/work/dr-junaid-khurshid/dr-junaid-khurshid-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#b2ccd1"
+  },
+  "dr-junaid-khurshid/02": {
+    "src": "/images/work/dr-junaid-khurshid/dr-junaid-khurshid-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#9aa6a9"
+  },
+  "dr-junaid-khurshid/03": {
+    "src": "/images/work/dr-junaid-khurshid/dr-junaid-khurshid-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a0afb1"
+  },
+  "dr-junaid-khurshid/04": {
+    "src": "/images/work/dr-junaid-khurshid/dr-junaid-khurshid-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#b2c4cc"
+  },
+  "dr-junaid-khurshid/05": {
+    "src": "/images/work/dr-junaid-khurshid/dr-junaid-khurshid-05.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#9cbdca"
+  },
+  "dr-junaid-khurshid/06": {
+    "src": "/images/work/dr-junaid-khurshid/dr-junaid-khurshid-06.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#aeccd9"
+  },
+  "ujala-cygnus-amandeep/01": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#cbc9cf"
+  },
+  "ujala-cygnus-amandeep/02": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#c2bac1"
+  },
+  "ujala-cygnus-amandeep/03": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#d6ced3"
+  },
+  "ujala-cygnus-amandeep/04": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-04.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#dccfcb"
+  },
+  "ujala-cygnus-amandeep/05": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-05.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#ddd8d5"
+  },
+  "ujala-cygnus-amandeep/06": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-06.webp",
+    "width": 2400,
+    "height": 1440,
+    "tone": "#c8b8c4"
+  },
+  "ujala-cygnus-amandeep/07": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-07.webp",
+    "width": 900,
+    "height": 1800,
+    "tone": "#d0aec2"
+  },
+  "ujala-cygnus-amandeep/08": {
+    "src": "/images/work/ujala-cygnus-amandeep/ujala-cygnus-amandeep-08.webp",
+    "width": 900,
+    "height": 1800,
+    "tone": "#c69ebb"
+  },
+  "avora-mountain-resort/01": {
+    "src": "/images/work/avora-mountain-resort/avora-mountain-resort-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#8e6e58"
+  },
+  "avora-mountain-resort/02": {
+    "src": "/images/work/avora-mountain-resort/avora-mountain-resort-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#9a9387"
+  },
+  "walnut-tree/01": {
+    "src": "/images/work/walnut-tree/walnut-tree-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#73989d"
+  },
+  "walnut-tree/02": {
+    "src": "/images/work/walnut-tree/walnut-tree-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#afa68d"
+  },
+  "de-villaz/01": {
+    "src": "/images/work/de-villaz/de-villaz-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#483524"
+  },
+  "de-villaz/02": {
+    "src": "/images/work/de-villaz/de-villaz-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#55554c"
+  },
+  "travel-connection/01": {
+    "src": "/images/work/travel-connection/travel-connection-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a99c9b"
+  },
+  "travel-connection/02": {
+    "src": "/images/work/travel-connection/travel-connection-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#cac8cb"
+  },
+  "travel-connection/03": {
+    "src": "/images/work/travel-connection/travel-connection-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a08971"
+  },
+  "rrr-realtors/01": {
+    "src": "/images/work/rrr-realtors/rrr-realtors-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#c8c9ba"
+  },
+  "rrr-realtors/02": {
+    "src": "/images/work/rrr-realtors/rrr-realtors-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#c4c096"
+  },
+  "rrr-realtors/03": {
+    "src": "/images/work/rrr-realtors/rrr-realtors-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#d0d5c7"
+  },
+  "deli-france/01": {
+    "src": "/images/work/deli-france/deli-france-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#d4c8ba"
+  },
+  "deli-france/02": {
+    "src": "/images/work/deli-france/deli-france-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#b2a694"
+  },
+  "deli-france/03": {
+    "src": "/images/work/deli-france/deli-france-03.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#c9c4a8"
+  },
+  "jamkash-vehicleades/01": {
+    "src": "/images/work/jamkash-vehicleades/jamkash-vehicleades-01.webp",
+    "width": 1013,
+    "height": 1800,
+    "tone": "#5b5c68"
+  },
+  "jamkash-vehicleades/02": {
+    "src": "/images/work/jamkash-vehicleades/jamkash-vehicleades-02.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#9c9fa3"
+  },
+  "jamkash-vehicleades/03": {
+    "src": "/images/work/jamkash-vehicleades/jamkash-vehicleades-03.webp",
+    "width": 900,
+    "height": 1800,
+    "tone": "#858c9f"
+  },
+  "bookmarks/01": {
+    "src": "/images/work/bookmarks/bookmarks-01.webp",
+    "width": 600,
+    "height": 1800,
+    "tone": "#3a6687"
+  },
+  "bookmarks/02": {
+    "src": "/images/work/bookmarks/bookmarks-02.webp",
+    "width": 600,
+    "height": 1800,
+    "tone": "#5c5966"
+  },
+  "bookmarks/03": {
+    "src": "/images/work/bookmarks/bookmarks-03.webp",
+    "width": 600,
+    "height": 1800,
+    "tone": "#9d82ae"
+  },
+  "bookmarks/04": {
+    "src": "/images/work/bookmarks/bookmarks-04.webp",
+    "width": 600,
+    "height": 1800,
+    "tone": "#cabbab"
+  },
+  "bookmarks/05": {
+    "src": "/images/work/bookmarks/bookmarks-05.webp",
+    "width": 600,
+    "height": 1800,
+    "tone": "#c8c6c0"
+  },
+  "bookmarks/06": {
+    "src": "/images/work/bookmarks/bookmarks-06.webp",
+    "width": 600,
+    "height": 1800,
+    "tone": "#3e3329"
+  },
+  "bookmarks/07": {
+    "src": "/images/work/bookmarks/bookmarks-07.webp",
+    "width": 600,
+    "height": 1800,
+    "tone": "#453e40"
+  },
+  "bookmarks/08": {
+    "src": "/images/work/bookmarks/bookmarks-08.webp",
+    "width": 1273,
+    "height": 1800,
+    "tone": "#bab9b2",
+    "transparent": true
+  },
+  "namda-sazi-by-moon-light/01": {
+    "src": "/images/work/namda-sazi-by-moon-light/namda-sazi-by-moon-light-01.webp",
+    "width": 1012,
+    "height": 1800,
+    "tone": "#282627"
+  },
+  "handa-bangles/01": {
+    "src": "/images/work/handa-bangles/handa-bangles-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#153b46"
+  },
+  "mirtex/01": {
+    "src": "/images/work/mirtex/mirtex-01.webp",
+    "width": 1440,
+    "height": 1800,
+    "tone": "#a9866c"
+  },
+  "about/portrait": {
+    "src": "/images/about/faisal-portrait.jpg",
+    "width": 602,
+    "height": 903,
+    "tone": "#0c0c0c"
+  }
+}
