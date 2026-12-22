@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, type MotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import type { CSSProperties } from "react";
+import { useReducedMotion } from "framer-motion";
+import { type CSSProperties, useEffect, useRef } from "react";
 
 import { useSite } from "@/components/shared/site-context";
 import { cn } from "@/lib/utils";
@@ -9,17 +9,19 @@ import { cn } from "@/lib/utils";
 /**
  * The hero's title plate: "Welcome to my / PORTFOLIO" set in wide caps over a
  * vermilion bar, framed by crop marks, with the name and role on the bottom
- * line. The title is two overlapping rows of the word; each switches between
- * solid and outlined letters at the bar, and on scroll the rows drift in
- * opposite directions so letters turn over as they cross it.
+ * line. The title is Faisal's own animation (public/video/portfolio-title.mp4,
+ * cropped from "faisal white bg.mp4"); multiply blending drops its white
+ * background so the plate and bar show through.
  */
 export function HeroPlate({ intro }: { intro: string }) {
   const site = useSite();
   const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const drift = useSpring(scrollY, { stiffness: 140, damping: 30, mass: 0.4 });
-  const right = useTransform(drift, [0, 900], ["0%", "7%"]);
-  const left = useTransform(drift, [0, 900], ["0%", "-7%"]);
+  const title = useRef<HTMLVideoElement>(null);
+
+  // Reduced motion: hold the poster frame.
+  useEffect(() => {
+    if (reduceMotion) title.current?.pause();
+  }, [reduceMotion]);
 
   return (
     <div className="@container relative">
@@ -54,13 +56,25 @@ export function HeroPlate({ intro }: { intro: string }) {
             to my
           </p>
 
-          {/* Title: two overlapping rows that turn over at the bar, set flat and wide
-              (scaled to 64% height) like the reference's extended caps. The outer box
-              reserves the scaled height: 2 rows × 0.72em × 0.64. */}
-          <div className="relative h-[0.93em] font-wide text-[13.4cqi] leading-[0.74] font-extrabold tracking-[-0.035em] md:text-[10.6cqi]">
-            <div className="absolute inset-x-0 top-0 origin-top scale-y-[0.64]">
-              <TitleRow x={reduceMotion ? undefined : right} solid="left" index={0} />
-              <TitleRow x={reduceMotion ? undefined : left} solid="right" index={1} className="mt-[-0.02em]" />
+          {/* Title: the animated wordmark, at its own 1920 × 362 aspect. */}
+          <div className="relative">
+            <div
+              className="intro-row mix-blend-multiply"
+              style={{ "--from": "-8%", "--i": 1 } as CSSProperties}
+            >
+              <video
+                ref={title}
+                src="/video/portfolio-title.mp4"
+                poster="/video/portfolio-title.jpg"
+                width={1920}
+                height={362}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="block h-auto w-full"
+              />
             </div>
             {/* Inward pointers on the plate edges (13.5% of the plate = 18.5% of this column), level with the title. */}
             <span className="absolute top-1/2 left-[-18.5%] hidden -translate-1/2 md:block">
@@ -91,37 +105,6 @@ export function HeroPlate({ intro }: { intro: string }) {
           {intro}
         </p>
       )}
-    </div>
-  );
-}
-
-function TitleRow({
-  x,
-  solid,
-  index,
-  className,
-}: {
-  x?: MotionValue<string>;
-  solid: "left" | "right";
-  index: number;
-  className?: string;
-}) {
-  const word = "Portfolio";
-  return (
-    <div
-      className={cn("intro-row relative uppercase", className)}
-      style={{ "--from": index ? "8%" : "-8%", "--i": index + 1 } as CSSProperties}
-    >
-      <div className={solid === "left" ? "fold-left" : "fold-right"}>
-        <motion.div className="text-center" style={{ x }}>
-          {word}
-        </motion.div>
-      </div>
-      <div className={cn("absolute inset-0", solid === "left" ? "fold-right" : "fold-left")}>
-        <motion.div className="text-outline text-center [--stroke:0.022em]" style={{ x }}>
-          {word}
-        </motion.div>
-      </div>
     </div>
   );
 }

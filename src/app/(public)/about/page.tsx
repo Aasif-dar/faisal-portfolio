@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { JsonLd } from "@/components/shared/json-ld";
 import { LocalTime } from "@/components/shared/local-time";
-import { MaskReveal } from "@/components/shared/mask-reveal";
+import { CountUp } from "@/components/shared/count-up";
 import { ContactCta } from "@/components/home/contact-cta";
+import { PageHero } from "@/components/shared/page-hero";
 import { PageTransition } from "@/components/shared/page-transition";
 import { ProjectMedia } from "@/components/shared/project-media";
 import { ArrowLink } from "@/components/shared/pill-link";
@@ -27,6 +29,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Break a sentence into display lines of about `max` characters, never splitting a word. */
+function toLines(text: string, max = 18) {
+  const lines: string[] = [];
+  for (const word of text.split(" ")) {
+    const last = lines.at(-1);
+    if (last !== undefined && `${last} ${word}`.length <= max) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 export default async function AboutPage() {
   const [site, services, categories, projects, selected] = await Promise.all([
     getSiteProfile(),
@@ -43,25 +56,22 @@ export default async function AboutPage() {
 
   return (
     <PageTransition>
-      <JsonLd data={personJsonLd(site, services.map((s) => s.title))} />
+      <JsonLd
+        data={personJsonLd(
+          site,
+          services.map((s) => s.title),
+        )}
+      />
 
-      <section aria-labelledby="about-title" className="page-container pt-[calc(var(--header-h)+clamp(2.5rem,7vw,6rem))]">
-        <p className="label text-graphite">(About)</p>
-        <MaskReveal
-          id="about-title"
-          as="h1"
-          className="mt-6 text-display-lg font-medium"
-          lines={[
-            `I’m ${site.fullName},`,
-            <em key="l2" className="pl-[0.6em] font-serif font-normal tracking-[-0.02em]">
-              {withArticle(site.role)}
-            </em>,
-            ...(place ? [`from ${place}.`] : []),
-          ]}
-        />
-      </section>
+      <PageHero
+        id="about-title"
+        label="About"
+        meta={site.location.short}
+        size="md"
+        lines={toLines(`I’m ${site.fullName}, ${withArticle(site.role)}${place ? ` from ${place}` : ""}.`)}
+      />
 
-      <section aria-label="Profile" className="page-container grid-12 mt-[clamp(3.5rem,8vw,7rem)] gap-y-14">
+      <section aria-label="Profile" className="page-container grid-12 mt-[clamp(3rem,6vw,5.5rem)] gap-y-14">
         {site.portrait && (
           <figure className="col-span-4 md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:col-span-5 md:self-start lg:col-span-4">
             <ProjectMedia
@@ -86,7 +96,27 @@ export default async function AboutPage() {
           )}
 
           <Reveal delay={0.05}>
-            <dl className="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-2 border-t border-rule">
+            <dl className="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-3 border-t border-ink">
+              {[
+                { label: "Projects", value: projects.length },
+                { label: "Sectors", value: categories.length },
+                { label: "Services", value: services.length },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex flex-col-reverse border-r border-rule py-5 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4"
+                >
+                  <dt className="label mt-3 text-graphite">{stat.label}</dt>
+                  <dd className="font-wide text-[clamp(2rem,4vw,3.5rem)] leading-none font-extrabold tracking-[-0.03em]">
+                    <CountUp value={stat.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+
+          <Reveal delay={0.05}>
+            <dl className="grid grid-cols-2 border-y border-rule">
               {site.location.full && (
                 <div className="border-r border-b border-rule py-4 pr-4">
                   <dt className="label text-graphite">Based in</dt>
@@ -108,12 +138,17 @@ export default async function AboutPage() {
               <ol className="mt-4 border-t border-rule">
                 {services.map((service, i) => (
                   <li key={service.slug} className="border-b border-rule">
-                    <Link
-                      href={`/services#${service.slug}`}
-                      className="group flex min-h-14 items-baseline gap-5 py-3 text-title font-medium"
-                    >
-                      <span className="label w-6 shrink-0 tabular text-graphite">{pad(i + 1)}</span>
-                      <span className="transition-colors duration-300 group-hover:text-signal-deep">{service.title}</span>
+                    <Link href={`/services#${service.slug}`} className="group flex min-h-16 items-center gap-5 py-4">
+                      <span className="label w-6 shrink-0 tabular text-graphite transition-colors duration-300 group-hover:text-signal-deep">
+                        {pad(i + 1)}
+                      </span>
+                      <span className="flex-1 font-wide text-[clamp(1rem,1.6vw,1.375rem)] font-bold tracking-[-0.01em] uppercase transition-transform duration-700 ease-out-expo group-hover:translate-x-2">
+                        {service.title}
+                      </span>
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-4 text-graphite transition-[rotate,color] duration-500 ease-out-expo group-hover:rotate-45 group-hover:text-ink"
+                      />
                     </Link>
                   </li>
                 ))}
@@ -139,29 +174,18 @@ export default async function AboutPage() {
 
       {featured.length > 0 && (
         <section aria-labelledby="about-work-title" className="page-container section-y">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-rule pt-5">
-            <h2 id="about-work-title" className="text-display-sm font-medium">
-              From the <em className="font-serif font-normal tracking-[-0.01em]">work</em>
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
+            <h2 id="about-work-title" className="wide-label text-[clamp(0.9375rem,1.5vw,1.25rem)] font-bold">
+              From the work
             </h2>
             <ArrowLink href="/work">All projects</ArrowLink>
           </div>
           <ul className="mt-[clamp(2rem,4vw,3.5rem)] grid grid-cols-1 gap-x-(--gutter) gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((project) => {
-              const count = project.gallery[0].width / project.gallery[0].height < 0.45 ? 3 : 1;
-              return (
-                <li key={project.slug}>
-                  <ProjectCard
-                    project={project}
-                    categoryLabel={project.categoryName}
-                    index={project.order - 1}
-                    layouts={{
-                      base: { ratio: 4 / 5, count, pad: 0.09, vw: 90 },
-                      md: { ratio: 4 / 5, count, pad: 0.09, vw: 30 },
-                    }}
-                  />
-                </li>
-              );
-            })}
+            {featured.map((project) => (
+              <li key={project.slug}>
+                <ProjectCard project={project} categoryLabel={project.categoryName} index={project.order - 1} />
+              </li>
+            ))}
           </ul>
         </section>
       )}

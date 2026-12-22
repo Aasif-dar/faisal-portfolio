@@ -137,3 +137,13 @@ export type UploadSignatureDTO = {
   allowedFormats: string;
   maxBytes: number;
 };
+
+/** A message from the public contact form, as the dashboard sees it (never the IP hash). */
+export type MessageDTO = {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  read: boolean;
+  createdAt: string;
+};

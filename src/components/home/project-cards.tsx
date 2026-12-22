@@ -1,8 +1,12 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
-import { ArtworkMount, type MountLayouts } from "@/components/portfolio/artwork-mount";
-import { Reveal } from "@/components/shared/reveal";
+import { Stage } from "@/components/portfolio/stage";
+import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 
 export type CardProject = Pick<Project, "slug" | "title" | "format" | "summary" | "gallery"> & {
@@ -10,45 +14,40 @@ export type CardProject = Pick<Project, "slug" | "title" | "format" | "summary" 
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-/** The artwork half: one whole piece, or a line-up of slender pieces like bookmarks. */
-function layoutsFor(project: CardProject): MountLayouts {
-  const cover = project.gallery[0];
-  const slender = cover.width / cover.height < 0.45;
-  return {
-    base: slender
-      ? { ratio: 1.1, count: Math.min(project.gallery.length, 4), pad: 0.1, gap: 0.04, vw: 90 }
-      : { ratio: 1, count: 1, pad: 0.075, vw: 90 },
-    md: slender
-      ? { ratio: 1.118, count: Math.min(project.gallery.length, 5), pad: 0.13, gap: 0.035, vw: 44 }
-      : { ratio: 1.118, count: 1, pad: 0.085, vw: 44 },
-  };
-}
-
-/** Approximate lightness (0–1) of a #rrggbb colour. */
-function lightness(hex: string) {
-  const n = Number.parseInt(hex.slice(1), 16);
-  return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
-}
+const EXPO = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Field behind the artwork, in the work's own colour but always set apart
- * from it: light pieces sit on a deep wash, dark pieces on a pale one.
- */
-function fieldColor(tone?: string) {
-  if (!tone) return "var(--color-paper-deep)";
-  return lightness(tone) > 0.55
-    ? `color-mix(in oklab, ${tone} 58%, var(--color-ink))`
-    : `color-mix(in oklab, ${tone} 34%, var(--color-plate))`;
-}
-
-/**
- * Homepage section two: the selected projects as presentation boards. Each
- * card is split in half, like a portfolio spread: the name in wide caps and
- * its format and sector on the grey panel, the work itself on the right.
- * The whole card opens the project.
+ * Homepage section two: the selected projects as an editorial index. On wide
+ * screens a framed preview holds still on the left while the numbered list
+ * runs on the right; the project under the pointer (or in the middle of the
+ * screen while scrolling) lights up and its artwork wipes into the frame. On
+ * phones each entry carries its own artwork.
  */
 export function ProjectCards({ projects, total }: { projects: CardProject[]; total: number }) {
+  const list = projects.filter((p) => p.gallery[0]);
+  const [active, setActive] = useState(0);
+  const rows = useRef<(HTMLLIElement | null)[]>([]);
+  const reduceMotion = useReducedMotion();
+
+  // While scrolling, the entry crossing the middle of the screen becomes active.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            const i = Number((entry.target as HTMLElement).dataset.index);
+            setActive(i);
+          }
+      },
+      { rootMargin: "-48% 0px -48% 0px" },
+    );
+    rows.current.forEach((row) => row && observer.observe(row));
+    return () => observer.disconnect();
+  }, [list.length]);
+
+  const current = list[active] ?? list[0];
+  if (!current) return null;
+
   return (
     <section aria-labelledby="selected-work-title" className="page-container py-[clamp(3.5rem,8vw,7.5rem)]">
       <div className="flex items-end justify-between gap-6 border-b border-ink/15 pb-4">
@@ -56,17 +55,123 @@ export function ProjectCards({ projects, total }: { projects: CardProject[]; tot
           Selected work
         </h2>
         <p className="tabular text-[0.8125rem] font-medium tracking-[0.06em] text-graphite">
-          ({pad(projects.length)}/{pad(total)})
+          ({pad(list.length)}/{pad(total)})
         </p>
       </div>
 
-      <ol className="mt-[clamp(1.25rem,2.5vw,2.25rem)] space-y-[clamp(1rem,2vw,1.75rem)]">
-        {projects.map((project, i) => (
-          <li key={project.slug}>
-            <ProjectCard project={project} index={i} />
-          </li>
-        ))}
-      </ol>
+      <div className="mt-[clamp(1.5rem,3vw,3rem)] md:grid md:grid-cols-12 md:gap-x-[clamp(1.5rem,3vw,3.5rem)]">
+        {/* The frame: wide screens only, held while the list scrolls past. */}
+        <div aria-hidden className="hidden md:col-span-5 md:block">
+          <div className="sticky top-[calc(var(--header-h)+1.5rem)]">
+            <div className="relative aspect-4/5">
+              {/* Every preview stays mounted (images load once); they crossfade. */}
+              {list.map((project, i) => (
+                <motion.div
+                  key={project.slug}
+                  className="absolute inset-0"
+                  style={{ zIndex: i === active ? 1 : 0 }}
+                  initial={false}
+                  animate={{ opacity: i === active ? 1 : 0 }}
+                  transition={{ duration: i === active ? 0.6 : 0.35, ease: EXPO }}
+                >
+                  <Stage images={project.gallery} on={i === active || Boolean(reduceMotion)} sizes="20vw" eager />
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Caption under the frame, like a mounted print. */}
+            <div className="mt-3 flex items-center gap-4 text-[0.75rem] font-medium tracking-[0.06em] text-graphite uppercase">
+              <span className="tabular text-ink">
+                {pad(active + 1)} / {pad(list.length)}
+              </span>
+              <span className="h-px flex-1 bg-ink/20" />
+              <span>{current.categoryLabel}</span>
+            </div>
+          </div>
+        </div>
+
+        <ol className="md:col-span-7">
+          {list.map((project, i) => {
+            const on = i === active;
+            const pieces = project.gallery.length;
+            return (
+              <li
+                key={project.slug}
+                ref={(el) => {
+                  rows.current[i] = el;
+                }}
+                data-index={i}
+                className="border-b border-ink/15"
+              >
+                <Link
+                  href={`/work/${project.slug}`}
+                  data-cursor="View"
+                  onPointerEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className="group block py-[clamp(1.5rem,3vw,2.75rem)] outline-none focus-visible:bg-plate"
+                >
+                  {/* Phones: the artwork sits with its entry. */}
+                  <div className="relative mb-5 aspect-4/5 overflow-hidden md:hidden">
+                    <Stage images={project.gallery} on sizes="45vw" />
+                  </div>
+
+                  <div className="flex items-start gap-[clamp(1rem,2vw,2rem)]">
+                    <span
+                      className={cn(
+                        "tabular mt-[0.35em] w-[2.2em] shrink-0 text-[0.8125rem] font-medium transition-colors duration-500",
+                        on ? "text-signal-deep" : "text-graphite",
+                      )}
+                    >
+                      {pad(i + 1)}
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <h3
+                        className={cn(
+                          "font-wide text-[clamp(1.625rem,4.2vw,3.75rem)] leading-[0.98] font-extrabold tracking-[-0.025em] uppercase transition-[color,translate] duration-700 ease-out-expo",
+                          on ? "text-ink md:translate-x-[0.18em]" : "text-ink md:text-ink/25",
+                        )}
+                      >
+                        {project.title}
+                      </h3>
+                      <p
+                        className={cn(
+                          "mt-3 flex flex-col gap-y-0.5 text-[0.875rem] md:flex-row md:flex-wrap md:items-center md:gap-x-3 text-graphite transition-opacity duration-500 md:mt-4",
+                          on ? "opacity-100" : "md:opacity-60",
+                        )}
+                      >
+                        {project.format && <span className="font-medium text-ink">{project.format}</span>}
+                        {project.categoryLabel && (
+                          <>
+                            <span aria-hidden className="hidden size-1 rounded-full bg-ink/30 md:block" />
+                            {project.categoryLabel}
+                          </>
+                        )}
+                        <span aria-hidden className="hidden size-1 rounded-full bg-ink/30 md:block" />
+                        <span className="tabular">
+                          {pad(pieces)} {pieces === 1 ? "piece" : "pieces"}
+                        </span>
+                      </p>
+                    </div>
+
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "mt-[0.2em] grid size-[clamp(2.5rem,3.6vw,3.25rem)] shrink-0 place-items-center rounded-full border transition-colors duration-500 ease-out-expo",
+                        on ? "border-signal bg-signal text-ink" : "border-ink/20 text-ink",
+                      )}
+                    >
+                      <ArrowUpRight
+                        className={cn("size-[45%] transition-transform duration-500 ease-out-expo", on && "rotate-45")}
+                      />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
 
       <Link
         href="/work"
@@ -86,76 +191,5 @@ export function ProjectCards({ projects, total }: { projects: CardProject[]; tot
         </span>
       </Link>
     </section>
-  );
-}
-
-function ProjectCard({ project, index }: { project: CardProject; index: number }) {
-  const cover = project.gallery[0];
-  const pieces = project.gallery.length;
-
-  return (
-    <Link
-      href={`/work/${project.slug}`}
-      data-cursor="View"
-      className="group @container grid overflow-hidden bg-plate md:grid-cols-2 md:grid-rows-[1fr_auto]"
-    >
-      <Reveal
-        distance={20}
-        className="px-5 pt-6 pb-6 md:col-start-1 md:row-start-1 md:px-[5.7cqi] md:pt-[7.2cqi] md:pb-0"
-      >
-        <h3 className="font-wide text-[clamp(1.5rem,7cqi,2rem)] leading-[1.04] font-extrabold tracking-[-0.015em] uppercase md:text-[max(1.375rem,2.4cqi)]">
-          {project.title}
-        </h3>
-        {project.format && (
-          <p className="wide-label mt-[0.85em] text-[0.75rem] leading-[1.35] font-bold md:text-[max(0.75rem,1.45cqi)]">
-            {project.format}
-          </p>
-        )}
-      </Reveal>
-
-      <ArtworkMount
-        images={project.gallery}
-        layouts={layoutsFor(project)}
-        surface={fieldColor(cover.tone)}
-        parallax={3}
-        preload={index === 0}
-        className="md:col-start-2 md:row-span-2 md:row-start-1"
-      />
-
-      <Reveal
-        delay={0.06}
-        distance={20}
-        className="px-5 pt-5 pb-6 md:col-start-1 md:row-start-2 md:px-[5.7cqi] md:pt-0 md:pb-[5.8cqi]"
-      >
-        {project.summary && (
-          <p className="mb-6 max-w-[44ch] text-[0.9375rem] leading-normal md:mb-[2.4cqi] md:text-[max(0.9375rem,1.25cqi)]">
-            {project.summary}
-          </p>
-        )}
-        <div className="flex items-center justify-between gap-4 border-t border-ink/15 pt-4 text-[0.875rem] md:text-[max(0.875rem,1cqi)]">
-          <span className="flex min-w-0 flex-col text-graphite md:flex-row md:flex-wrap md:items-baseline">
-            {project.categoryLabel && (
-              <>
-                {project.categoryLabel}
-                <span aria-hidden className="mx-2 hidden md:inline">
-                  ·
-                </span>
-                <span className="sr-only">, </span>
-              </>
-            )}
-            <span className="tabular">
-              {pad(pieces)} {pieces === 1 ? "piece" : "pieces"}
-            </span>
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-2 font-medium whitespace-nowrap">
-            View project
-            <ArrowUpRight
-              aria-hidden
-              className="size-4 transition-transform duration-500 ease-out-expo group-hover:rotate-45"
-            />
-          </span>
-        </div>
-      </Reveal>
-    </Link>
   );
 }

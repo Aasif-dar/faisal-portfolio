@@ -6,3 +6,4 @@ export * from "./media";
 export * from "./project";
 export * from "./shared";
 export * from "./site-settings";
+export * from "./message";

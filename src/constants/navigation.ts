@@ -1,5 +1,3 @@
-import type { SiteProfile } from "@/lib/site-profile";
-
 export type NavItem = {
   label: string;
   href: string;
@@ -11,12 +9,7 @@ export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services" },
 ];
 
-/**
- * Goes straight to the main contact channel (email first, then WhatsApp,
- * phone, a social profile). Null, and so hidden, until real details are set.
- */
-export function contactNavItem(primary: SiteProfile["primaryContact"]): (NavItem & { external: boolean }) | null {
-  return primary ? { label: "Contact", href: primary.href, external: primary.external } : null;
-}
+/** The contact page, which shows whichever real details are set in the dashboard. */
+export const contactNavItem: NavItem = { label: "Contact", href: "/contact" };
 
-export const footerNav: NavItem[] = [{ label: "Home", href: "/" }, ...primaryNav];
+export const footerNav: NavItem[] = [{ label: "Home", href: "/" }, ...primaryNav, contactNavItem];

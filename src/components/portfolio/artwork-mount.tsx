@@ -62,10 +62,6 @@ function solve(images: MediaImage[], layout: MountLayout): Solved {
   };
 }
 
-/** Soft tint of the artwork's own colour over the paper, so every mount belongs to the page. */
-export const mountColor = (tone?: string) =>
-  tone ? `color-mix(in oklab, ${tone} 24%, var(--color-paper-deep))` : "var(--color-paper-deep)";
-
 const frameVariants: Variants = {
   hidden: { clipPath: "inset(12% 5% 0% 5%)" },
   shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.4, ease: ease.outExpo } },
@@ -83,9 +79,7 @@ const pieceVariants: Variants = {
 type ArtworkMountProps = {
   images: MediaImage[];
   layouts: MountLayouts;
-  /** Override the mount colour (defaults to a tint of the first piece). */
-  tone?: string;
-  /** Use this exact background instead of the tinted mount colour. */
+  /** Background behind the pieces; none by default, so the work sits on the page. */
   surface?: string;
   preload?: boolean;
   /** Scroll parallax of the pieces inside the mount, in % of a piece's height. 0 disables. */
@@ -94,7 +88,7 @@ type ArtworkMountProps = {
 };
 
 /**
- * A tinted mount holding one or more whole pieces of artwork side by side.
+ * A mount holding one or more whole pieces of artwork side by side.
  * Reveals with a clip-path wipe, then the pieces rise in sequence; on scroll
  * they drift at slightly different depths; on hover (inside a `.group`) they
  * lift. Layout is solved per breakpoint and applied through CSS variables,
@@ -103,7 +97,6 @@ type ArtworkMountProps = {
 export function ArtworkMount({
   images,
   layouts,
-  tone,
   surface,
   preload = false,
   parallax = 0,
@@ -127,7 +120,7 @@ export function ArtworkMount({
         {
           "--r": layouts.base.ratio,
           "--r-md": md.ratio,
-          backgroundColor: surface ?? mountColor(tone ?? images[0]?.tone),
+          backgroundColor: surface,
         } as CSSProperties
       }
       variants={frameVariants}

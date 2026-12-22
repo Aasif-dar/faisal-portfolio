@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 /**
  * Covers dealt round the hero wheel, left to right, in this order while they
- * are published; Faisal's portrait goes in the middle. If some are taken
- * down, other published work (selected work first) fills their places.
+ * are published. If some are taken down, other published work (selected
+ * work first) fills their places.
  */
 const WHEEL = [
   "handa-bangles",
@@ -55,14 +55,6 @@ export default async function HomePage() {
     label: project.title,
     image: project.cover,
   }));
-  const middle = Math.floor(covers.length / 2);
-  const cards: FanCard[] = site.portrait
-    ? [
-        ...covers.slice(0, middle),
-        { href: "/about", label: `About ${site.fullName}`, image: site.portrait },
-        ...covers.slice(middle),
-      ]
-    : covers;
 
   const boards = selected.map((project) =>
     toCardProject({
@@ -78,7 +70,7 @@ export default async function HomePage() {
   return (
     <PageTransition>
       <JsonLd data={personJsonLd(site, services.map((s) => s.title))} />
-      <PortfolioHero intro={site.bio[0] || site.introduction} cards={cards} me={Boolean(site.portrait)} clients={clients} />
+      <PortfolioHero intro={site.bio[0] || site.introduction} cards={covers} me={false} clients={clients} />
       {/* Nothing selected in the dashboard: the section is left out rather than shown empty. */}
       {boards.length > 0 && <ProjectCards projects={boards} total={projects.length} />}
     </PageTransition>

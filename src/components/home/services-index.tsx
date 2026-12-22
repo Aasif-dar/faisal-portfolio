@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { type PointerEvent, useState } from "react";
 
-import { mountColor } from "@/components/portfolio/artwork-mount";
 import { ease } from "@/constants/motion";
 import { FINE_POINTER, useMediaQuery } from "@/hooks/use-media-query";
 import type { MediaImage, Service } from "@/types";
@@ -90,7 +89,7 @@ export function ServicesIndex({ services, previews }: ServicesIndexProps) {
                   <div
                     key={service.slug}
                     className="absolute inset-x-0 h-full p-[9%]"
-                    style={{ top: `${i * 100}%`, backgroundColor: mountColor(image.tone) }}
+                    style={{ top: `${i * 100}%` }}
                   >
                     {/* Whole artwork on its mount: tall bookmarks and covers are never cropped. */}
                     <div className="relative size-full">

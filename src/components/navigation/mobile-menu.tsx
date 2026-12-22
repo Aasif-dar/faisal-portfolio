@@ -25,8 +25,7 @@ type MenuItem = { label: string; href: string; external?: boolean };
 export function MobileMenu({ open, onClose, returnFocusRef }: MobileMenuProps) {
   const site = useSite();
   const contactChannels = site.channels;
-  const contactNav = contactNavItem(site.primaryContact);
-  const items: MenuItem[] = [{ label: "Home", href: "/" }, ...primaryNav, ...(contactNav ? [contactNav] : [])];
+  const items: MenuItem[] = [{ label: "Home", href: "/" }, ...primaryNav, contactNavItem];
   const lenis = useLenis();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
