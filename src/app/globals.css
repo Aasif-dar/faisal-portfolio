@@ -29,6 +29,8 @@
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-editorial: var(--font-dm-serif), ui-serif, Georgia, serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* ---------- Fluid type scale ---------- */
   --text-display-lg: clamp(3.25rem, 9.2vw, 11rem);
@@ -60,18 +62,8 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
-  --animate-marquee: marquee var(--marquee-duration, 70s) linear infinite;
-  --animate-spin-slow: spin 14s linear infinite;
   --animate-pulse-dot: pulse-dot 2.4s var(--ease-out-quart) infinite;
 
-  @keyframes marquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
 
   @keyframes pulse-dot {
     0% {
@@ -304,24 +296,6 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-/* Outlined letters: transparent fill, hairline ink stroke (currentColor would be transparent). */
-@utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: var(--stroke, 0.02em) var(--stroke-color, var(--color-ink));
-}
-
-/* Hero display size: four stacked lines on mobile, a staircase on desktop. */
-@utility text-hero {
-  font-size: 16.4vw;
-  line-height: 0.86;
-  letter-spacing: -0.058em;
-  @media (width >= 48rem) {
-    font-size: 12.4vw;
-  }
-  @media (width >= 120rem) {
-    font-size: 14.9rem;
-  }
-}
 
 /* Component styles live in a layer so Tailwind utilities can still override them. */
 @layer components {
@@ -363,18 +337,6 @@
 }
 .skip-link:focus-visible {
   transform: translateY(0);
-}
-
-/* Masked line used by the hero reveal. */
-.intro-line {
-  display: block;
-  overflow: hidden;
-  /* room for descenders + italic overhang inside the mask */
-  padding: 0 0.08em 0.12em;
-  margin: 0 -0.08em -0.12em;
-}
-.intro-line > span {
-  display: block;
 }
 
 .loader {
@@ -438,27 +400,9 @@
   }
 }
 
-/* Masked line reveal (hero). Each .intro-line > span slides up in sequence. */
-:root[data-intro] .intro-line > span {
-  animation: line-up 1.25s var(--ease-out-expo) both;
-  animation-delay: calc(var(--intro-delay) + var(--i, 0) * 0.09s);
-}
 :root[data-intro] .intro-fade {
   animation: fade-up 1.1s var(--ease-out-expo) both;
   animation-delay: calc(var(--intro-delay) + 0.35s + var(--i, 0) * 0.08s);
-}
-:root[data-intro] .intro-rule {
-  transform-origin: top;
-  animation: rule-down 1.6s var(--ease-out-expo) both;
-  animation-delay: calc(var(--intro-delay) * 0.6 + var(--i, 0) * 0.05s);
-}
-@keyframes line-up {
-  from {
-    transform: translate3d(0, 112%, 0) rotate(2deg);
-  }
-  to {
-    transform: translate3d(0, 0, 0) rotate(0);
-  }
 }
 @keyframes fade-up {
   from {
@@ -481,23 +425,8 @@
 
 /* --------------------------------------------------------------------------
    Homepage hero plate.
-   The vermilion bar drops in, the two title rows slide in from opposite
-   sides, and the fold between solid and outlined letters sweeps to the bar.
+   The vermilion bar drops in and the two title rows slide in from opposite sides.
    -------------------------------------------------------------------------- */
-@property --fold {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 50%;
-}
-
-/* Title rows: one copy of the word left of the fold, its counterpart right of it. */
-.fold-left {
-  clip-path: inset(-0.4em calc(100% - var(--fold)) -0.4em -0.4em);
-}
-.fold-right {
-  clip-path: inset(-0.4em -0.4em -0.4em var(--fold));
-}
-
 /* Card fan: each card sits on the wheel at --angle, --r out from its centre. */
 .fan-card {
   transform: rotate(var(--angle)) translateY(calc(-1 * var(--r)));
@@ -507,10 +436,6 @@
   transform-origin: top;
   animation: rule-down 1.4s var(--ease-out-expo) both;
   animation-delay: var(--intro-delay);
-}
-:root[data-intro] .intro-fold {
-  animation: fold-sweep 2s var(--ease-out-expo) both;
-  animation-delay: calc(var(--intro-delay) + 0.1s);
 }
 :root[data-intro] .intro-row {
   animation: row-in 1.6s var(--ease-out-expo) both;
@@ -523,14 +448,6 @@
 :root[data-intro] .fan-card {
   animation: deal 1.5s var(--ease-out-expo) both;
   animation-delay: calc(var(--intro-delay) + 0.45s + var(--d, 0) * 0.07s);
-}
-@keyframes fold-sweep {
-  from {
-    --fold: 0%;
-  }
-  to {
-    --fold: 50%;
-  }
 }
 @keyframes row-in {
   from {
@@ -609,11 +526,8 @@
   :root[data-intro] .loader {
     display: none;
   }
-  :root[data-intro] .intro-line > span,
   :root[data-intro] .intro-fade,
-  :root[data-intro] .intro-rule,
   :root[data-intro] .intro-bar,
-  :root[data-intro] .intro-fold,
   :root[data-intro] .intro-row,
   :root[data-intro] .intro-mark,
   :root[data-intro] .fan-card {
@@ -624,8 +538,6 @@
     opacity: 1 !important;
     clip-path: none !important;
   }
-  .animate-marquee,
-  .animate-spin-slow,
   .animate-pulse-dot {
     animation: none !important;
   }

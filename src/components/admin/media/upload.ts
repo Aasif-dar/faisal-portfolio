@@ -19,7 +19,7 @@ import { formatBytes } from "../format";
 export const ACCEPT = UPLOAD_RULES.mimeTypes.join(",");
 
 /** A reason the file can't be uploaded, or null. */
-export function checkFile(file: File): string | null {
+function checkFile(file: File): string | null {
   if (!(UPLOAD_RULES.mimeTypes as readonly string[]).includes(file.type)) {
     return `${file.name} isn't a supported image. Use JPG, PNG, WebP, AVIF or SVG.`;
   }
@@ -93,7 +93,7 @@ function send(url: string, form: FormData, onProgress: (fraction: number) => voi
 }
 
 /** Upload one image into a dashboard folder and record it in the media library. */
-export async function uploadImage(
+async function uploadImage(
   file: File,
   folder: MediaFolderName,
   { onProgress = () => {}, signal, alt }: { onProgress?: (fraction: number) => void; signal?: AbortSignal; alt?: string } = {},

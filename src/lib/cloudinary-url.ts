@@ -20,7 +20,7 @@ type Options = {
   autoFormat?: boolean;
 };
 
-export function cloudinaryUrl(url: string, options: Options = {}) {
+function cloudinaryUrl(url: string, options: Options = {}) {
   if (!isCloudinaryUrl(url)) return url;
   const { width, height, crop = "limit", quality = "auto", autoFormat = true } = options;
   const parts = [
@@ -37,15 +37,6 @@ export function cloudinaryUrl(url: string, options: Options = {}) {
 /** Thumbnail for dashboard lists and pickers. */
 export function thumbnailUrl(url: string, size = 480) {
   return cloudinaryUrl(url, { width: size, height: size, crop: "limit", quality: "auto:good" });
-}
-
-/**
- * Source for next/image on the public site: capped at a sensible size so the
- * optimiser never fetches a full-resolution original, then resized per
- * device by Next.js.
- */
-export function publicImageUrl(url: string) {
-  return cloudinaryUrl(url, { width: 2400, crop: "limit", quality: "auto:best", autoFormat: false });
 }
 
 /**

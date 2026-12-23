@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { listQuerySchema, objectIdSchema, optionalText, slugSchema, websiteSchema } from "./common";
 
-export const clientLogoSchema = z.object({
+const clientLogoSchema = z.object({
   url: z.string().trim().min(1).max(2048),
   publicId: z.string().trim().max(512).nullable().optional(),
   alt: z.string().trim().max(200).default(""),

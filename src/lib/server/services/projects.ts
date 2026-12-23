@@ -24,7 +24,7 @@ const POPULATE = [
   { path: "client", select: "name slug" },
 ];
 
-export function toProjectDTO(doc: LeanProject): ProjectDTO {
+function toProjectDTO(doc: LeanProject): ProjectDTO {
   return {
     id: String(doc._id),
     title: doc.title,

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Space_Grotesk, Unbounded } from "next/font/google";
+import { DM_Sans, DM_Serif_Display, Instrument_Serif, Space_Grotesk, Unbounded } from "next/font/google";
 
 import { InlineScript } from "@/components/shared/inline-script";
 import { site } from "@/constants/site";
@@ -26,6 +26,19 @@ const instrument = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-instrument",
+  display: "swap",
+});
+
+/* Editorial pair of the homepage and About openings: display serif + its sans. */
+const dmSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-dm-serif",
+  display: "swap",
+});
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -68,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${grotesk.variable} ${unbounded.variable} ${instrument.variable}`}
+      className={`${grotesk.variable} ${unbounded.variable} ${instrument.variable} ${dmSerif.variable} ${dmSans.variable}`}
       suppressHydrationWarning
     >
       <head>

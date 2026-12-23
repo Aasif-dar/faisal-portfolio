@@ -25,15 +25,6 @@ export function mongoUri(): string {
   return uri;
 }
 
-/** Key for signing admin sessions. At least 32 characters. */
-export function sessionSecret(): Uint8Array {
-  const secret = process.env.JWT_SECRET?.trim();
-  if (!secret || secret.length < 32) {
-    throw new ConfigError("JWT_SECRET must be set to a random string of at least 32 characters.");
-  }
-  return new TextEncoder().encode(secret);
-}
-
 export type CloudinaryConfig = {
   cloudName: string;
   apiKey: string;

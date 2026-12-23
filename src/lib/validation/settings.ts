@@ -11,12 +11,12 @@ export const AVAILABILITY_OPTIONS = [
 
 const availability = z.enum(["hidden", "available", "limited", "unavailable"]);
 
-export const socialLinkSchema = z.object({
+const socialLinkSchema = z.object({
   label: z.string().trim().min(1, { error: "Name the profile." }).max(40),
   url: websiteSchema.refine((v) => v !== "", { error: "Enter the profile address." }),
 });
 
-export const serviceSchema = z.object({
+const serviceSchema = z.object({
   slug: z
     .string()
     .trim()

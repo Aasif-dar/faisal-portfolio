@@ -2,7 +2,7 @@ import { type Model, model, models, Schema, type Types } from "mongoose";
 
 import { type ImageAsset, ImageAssetSchema, SLUG_PATTERN } from "./shared";
 
-export const AVAILABILITY = ["hidden", "available", "limited", "unavailable"] as const;
+const AVAILABILITY = ["hidden", "available", "limited", "unavailable"] as const;
 export type Availability = (typeof AVAILABILITY)[number];
 
 export interface SocialLinkEntry {

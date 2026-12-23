@@ -20,7 +20,7 @@ import { escapeRegex, iso } from "./serialize";
 /* ------------------------------------------------------------------ */
 
 /** Where each asset is used: projects (cover or gallery), client logos and site settings. */
-export async function findReferences(publicIds: string[]): Promise<Map<string, MediaUsage[]>> {
+async function findReferences(publicIds: string[]): Promise<Map<string, MediaUsage[]>> {
   const usage = new Map<string, MediaUsage[]>(publicIds.map((id) => [id, []]));
   if (publicIds.length === 0) return usage;
   const add = (id: string | null | undefined, entry: MediaUsage) => {
@@ -234,9 +234,4 @@ export function assertAllowedImage(image: { url: string; publicId?: string | nul
       [field]: "Use an image uploaded through the dashboard.",
     });
   }
-}
-
-export async function mediaCount() {
-  await connectToDatabase();
-  return MediaModel.estimatedDocumentCount();
 }

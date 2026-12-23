@@ -43,7 +43,7 @@ export function fail(status: number, message: string, errors?: Record<string, st
 }
 
 /** Zod issues as { "gallery.0.alt": "Too long" }. */
-export function fieldErrors(error: z.ZodError): Record<string, string> {
+function fieldErrors(error: z.ZodError): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const issue of error.issues) {
     const path = issue.path.join(".") || "_";

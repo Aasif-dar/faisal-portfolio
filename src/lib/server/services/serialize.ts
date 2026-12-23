@@ -9,8 +9,6 @@ import type { ImageAsset } from "../models";
 
 export const iso = (date?: Date | null) => (date ? new Date(date).toISOString() : null);
 
-export const idOf = (value: Types.ObjectId | string | { _id: Types.ObjectId } | null | undefined) =>
-  value == null ? null : typeof value === "object" && "_id" in value ? String(value._id) : String(value);
 
 export function imageDTO(image: ImageAsset | null | undefined): ImageDTO | null {
   if (!image?.url) return null;
