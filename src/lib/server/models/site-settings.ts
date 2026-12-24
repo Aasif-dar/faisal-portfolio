@@ -18,6 +18,17 @@ export interface ServiceEntry {
   exampleProject?: string;
 }
 
+export interface ExperienceEntry {
+  role: string;
+  company: string;
+  location?: string;
+  start?: string;
+  end?: string;
+  description?: string;
+  /** Comma-separated client names. */
+  clients?: string;
+}
+
 export interface ISiteSettings {
   _id: Types.ObjectId;
   /** Always "site": there is one settings document. */
@@ -44,6 +55,8 @@ export interface ISiteSettings {
   /** About-page paragraphs. */
   bio: string[];
   services: ServiceEntry[];
+  /** Roles held, newest first, as ordered in the dashboard. */
+  experience: ExperienceEntry[];
   /** Most projects the homepage's selected work shows. */
   selectedWorkLimit: number;
   createdAt: Date;
@@ -104,6 +117,23 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
       ],
       default: [],
     },
+    experience: {
+      type: [
+        new Schema<ExperienceEntry>(
+          {
+            role: { type: String, required: true, trim: true, maxlength: 80 },
+            company: { type: String, required: true, trim: true, maxlength: 80 },
+            location: { type: String, trim: true, maxlength: 80 },
+            start: { type: String, trim: true, maxlength: 20 },
+            end: { type: String, trim: true, maxlength: 20 },
+            description: { type: String, trim: true, maxlength: 300 },
+            clients: { type: String, trim: true, maxlength: 400 },
+          },
+          { _id: false },
+        ),
+      ],
+      default: [],
+    },
     selectedWorkLimit: { type: Number, min: 1, max: 12, default: 6 },
   },
   { timestamps: true },
@@ -112,5 +142,4 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
 SiteSettingsSchema.index({ "profileImage.publicId": 1 });
 
 export const SiteSettingsModel =
-  (models.SiteSettings as Model<ISiteSettings> | undefined) ??
-  model<ISiteSettings>("SiteSettings", SiteSettingsSchema);
+  (models.SiteSettings as Model<ISiteSettings> | undefined) ?? model<ISiteSettings>("SiteSettings", SiteSettingsSchema);

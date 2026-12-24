@@ -46,6 +46,15 @@ function toSettingsDTO(doc: ISiteSettings | null): SettingsDTO {
       description,
       exampleProject: exampleProject ?? "",
     })),
+    experience: (doc.experience ?? []).map(({ role, company, location, start, end, description, clients }) => ({
+      role,
+      company,
+      location: location ?? "",
+      start: start ?? "",
+      end: end ?? "",
+      description: description ?? "",
+      clients: clients ?? "",
+    })),
     selectedWorkLimit: doc.selectedWorkLimit ?? 6,
     updatedAt: iso(doc.updatedAt),
   };

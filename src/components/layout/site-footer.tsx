@@ -3,6 +3,7 @@ import Link from "next/link";
 import { RollText } from "@/components/navigation/roll-text";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { LocalTime } from "@/components/shared/local-time";
+import { ICON_PATHS } from "@/components/shared/social-icons";
 import { footerNav } from "@/constants/navigation";
 import type { SiteProfile } from "@/lib/site-profile";
 import { cn } from "@/lib/utils";
@@ -73,13 +74,16 @@ export function SiteFooter({ site }: { site: SiteProfile }) {
       </div>
 
       <div className="page-container mt-[clamp(3.5rem,8vw,7rem)]">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-rule pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule pt-4">
           <p className="label text-ash">
             &copy; {site.copyrightYear} {site.fullName}. All rights reserved.
           </p>
           <p className="label text-ash">
-            {[site.role, [site.location.city, site.location.country].filter(Boolean).join(", ")].filter(Boolean).join(" — ")}
+            {[site.role, [site.location.city, site.location.country].filter(Boolean).join(", ")]
+              .filter(Boolean)
+              .join(" — ")}
           </p>
+          <SiteCredit />
         </div>
         {/* Oversized wordmark, edge to edge of the container, cropped by the page bottom. */}
         <div aria-hidden className="@container mt-[clamp(1rem,2.5vw,2.5rem)] select-none">
@@ -89,6 +93,60 @@ export function SiteFooter({ site }: { site: SiteProfile }) {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** Who built the site: name to the developer's portfolio, plus Instagram and LinkedIn. */
+const CREDIT = {
+  name: "Asif Manzoor",
+  href: "https://asif.oasisascend.com",
+  links: [
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/asif_dar5/",
+      path: ICON_PATHS.instagram,
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/asifmanzoor2002",
+      path: ICON_PATHS.linkedin,
+    },
+  ],
+};
+
+function SiteCredit() {
+  return (
+    <div className="flex items-center gap-3">
+      <p className="label text-ash">
+        Created by{" "}
+        <a
+          href={CREDIT.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-9 items-center text-paper transition-colors duration-300 hover:text-signal"
+        >
+          <RollText>{CREDIT.name}</RollText>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
+      <ul className="flex items-center gap-2">
+        {CREDIT.links.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CREDIT.name} on ${link.label} (opens in a new tab)`}
+              className="grid size-9 place-items-center rounded-full border border-rule text-ash transition-[color,background-color,border-color,translate] duration-500 ease-out-expo hover:-translate-y-0.5 hover:border-signal hover:bg-signal hover:text-paper focus-visible:border-signal focus-visible:text-paper"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden className="size-4 fill-current">
+                <path d={link.path} />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

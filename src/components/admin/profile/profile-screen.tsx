@@ -2,10 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ArrowUpRight, Eye, EyeOff, Loader2, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ComponentProps, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -26,8 +26,10 @@ import { applyServerErrors, Field, revealFirstError } from "../form";
 import { useSettings, useUnsavedChangesWarning } from "../hooks";
 import { ImageField } from "../media/image-field";
 import { PageHeader, SaveBar, Section } from "../page-header";
+import { RowControls } from "../settings/settings-screen";
 import { useAdmin } from "../session-context";
 
+const MAX_EXPERIENCE = 12;
 const BIO_PARAGRAPHS = 8;
 const BIO_PARAGRAPH_MAX = 1200;
 
@@ -41,12 +43,24 @@ function paragraphs(text: string) {
 
 /** The designer profile: the settings fields that describe the person, with the bio as one text box. */
 const profileSchema = settingsSchema
-  .pick({ designerName: true, profession: true, location: true, timezone: true, introduction: true, profileImage: true })
+  .pick({
+    designerName: true,
+    profession: true,
+    location: true,
+    timezone: true,
+    introduction: true,
+    profileImage: true,
+    experience: true,
+  })
   .extend({ bio: z.string() })
   .superRefine((values, ctx) => {
     const bio = paragraphs(values.bio);
     if (bio.length > BIO_PARAGRAPHS) {
-      ctx.addIssue({ code: "custom", path: ["bio"], message: `Keep the bio to ${BIO_PARAGRAPHS} paragraphs or fewer.` });
+      ctx.addIssue({
+        code: "custom",
+        path: ["bio"],
+        message: `Keep the bio to ${BIO_PARAGRAPHS} paragraphs or fewer.`,
+      });
     }
     const long = bio.findIndex((p) => p.length > BIO_PARAGRAPH_MAX);
     if (long >= 0) {
@@ -57,7 +71,11 @@ const profileSchema = settingsSchema
       });
     }
     if (values.profileImage && !values.profileImage.alt?.trim()) {
-      ctx.addIssue({ code: "custom", path: ["profileImage", "alt"], message: "Describe the portrait for people using screen readers." });
+      ctx.addIssue({
+        code: "custom",
+        path: ["profileImage", "alt"],
+        message: "Describe the portrait for people using screen readers.",
+      });
     }
   });
 
@@ -73,6 +91,7 @@ function toValues(settings: SettingsDTO): ProfileValues {
     introduction: settings.introduction,
     profileImage: settings.profileImage,
     bio: settings.bio.join("\n\n"),
+    experience: settings.experience.map((item) => ({ ...item })),
   };
 }
 
@@ -95,7 +114,10 @@ export function ProfileScreen() {
       {settings.isPending ? (
         <Layout main={<FormSkeleton />} aside={<AccountForm />} />
       ) : settings.isError ? (
-        <Layout main={<ErrorState message={settings.error.message} onRetry={() => settings.refetch()} />} aside={<AccountForm />} />
+        <Layout
+          main={<ErrorState message={settings.error.message} onRetry={() => settings.refetch()} />}
+          aside={<AccountForm />}
+        />
       ) : (
         <DesignerForm settings={settings.data} aside={<AccountForm />} />
       )}
@@ -126,6 +148,8 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
   const introduction = useWatch({ control, name: "introduction" });
   const timezone = useWatch({ control, name: "timezone" });
   const bioCount = paragraphs(bio ?? "").length;
+  const experience = useFieldArray({ control, name: "experience" });
+  const roles = useWatch({ control, name: "experience" });
 
   useUnsavedChangesWarning(isDirty && !isSubmitting);
 
@@ -143,7 +167,8 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
       // The portrait's usage shows in the media library.
       queryClient.invalidateQueries({ queryKey: ["media"] });
     } catch (error) {
-      if (applyServerErrors(error, form.setError, (path) => (path.startsWith("bio") ? "bio" : path))) revealFirstError();
+      if (applyServerErrors(error, form.setError, (path) => (path.startsWith("bio") ? "bio" : path)))
+        revealFirstError();
       toast.error((error as Error).message);
     }
   }
@@ -152,7 +177,12 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
     <>
       <Layout
         main={
-          <form id="profile-form" noValidate onSubmit={form.handleSubmit(submit, () => revealFirstError())} className="space-y-6">
+          <form
+            id="profile-form"
+            noValidate
+            onSubmit={form.handleSubmit(submit, () => revealFirstError())}
+            className="space-y-6"
+          >
             <Section title="Designer" description="Your name and work, as the site introduces you.">
               <div className="grid gap-5 md:grid-cols-2">
                 <Field
@@ -174,7 +204,10 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
               </div>
             </Section>
 
-            <Section title="About text" description="Your words, in your voice. Leave out anything that isn’t confirmed.">
+            <Section
+              title="About text"
+              description="Your words, in your voice. Leave out anything that isn’t confirmed."
+            >
               <div className="space-y-5">
                 <Field
                   label="Bio"
@@ -182,7 +215,8 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
                   error={errors.bio?.message}
                   hint={
                     <>
-                      Separate paragraphs with a blank line. The first opens the homepage; all of them appear on the About page.{" "}
+                      Separate paragraphs with a blank line. The first opens the homepage; all of them appear on the
+                      About page.{" "}
                       <span className="tabular">
                         {bioCount} of {BIO_PARAGRAPHS} paragraphs.
                       </span>
@@ -200,6 +234,108 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
                 >
                   {(c) => <Textarea {...c} {...register("introduction")} rows={2} className="min-h-16" />}
                 </Field>
+              </div>
+            </Section>
+
+            <Section
+              title="Experience"
+              description="Studios, agencies and roles, newest first. Shown on the About page; with none, the section is hidden."
+              bodyClassName="p-0 md:p-0"
+            >
+              {experience.fields.length > 0 ? (
+                <ol className="divide-y divide-ink/8">
+                  {experience.fields.map((item, i) => {
+                    const e = errors.experience?.[i];
+                    const label = roles?.[i]?.role || `role ${i + 1}`;
+                    return (
+                      <li key={item.id} className="px-5 py-5 md:px-6">
+                        <div className="mb-4 flex items-center justify-between gap-3">
+                          <p className="label text-graphite tabular">Role {String(i + 1).padStart(2, "0")}</p>
+                          <RowControls
+                            label={label}
+                            index={i}
+                            count={experience.fields.length}
+                            onMove={(to) => experience.move(i, to)}
+                            onRemove={() => experience.remove(i)}
+                          />
+                        </div>
+                        <div className="grid gap-5 md:grid-cols-2">
+                          <Field label="Role" required error={e?.role?.message} hint="e.g. Senior Graphic Designer.">
+                            {(c) => <Input {...c} {...register(`experience.${i}.role`)} maxLength={80} />}
+                          </Field>
+                          <Field label="Studio or company" required error={e?.company?.message}>
+                            {(c) => <Input {...c} {...register(`experience.${i}.company`)} maxLength={80} />}
+                          </Field>
+                          <Field
+                            label="Started"
+                            optional
+                            error={e?.start?.message}
+                            hint="A year or month, e.g. 2022 or Mar 2022."
+                          >
+                            {(c) => <Input {...c} {...register(`experience.${i}.start`)} maxLength={20} />}
+                          </Field>
+                          <Field
+                            label="Ended"
+                            optional
+                            error={e?.end?.message}
+                            hint="Leave empty for your current role: it shows “Present”."
+                          >
+                            {(c) => <Input {...c} {...register(`experience.${i}.end`)} maxLength={20} />}
+                          </Field>
+                          <Field label="Location" optional error={e?.location?.message} hint="e.g. Srinagar or Remote.">
+                            {(c) => <Input {...c} {...register(`experience.${i}.location`)} maxLength={80} />}
+                          </Field>
+                          <Field
+                            label="What you did"
+                            optional
+                            className="md:col-span-2"
+                            count={{ value: roles?.[i]?.description?.length ?? 0, max: 300 }}
+                            error={e?.description?.message}
+                          >
+                            {(c) => (
+                              <Textarea
+                                {...c}
+                                {...register(`experience.${i}.description`)}
+                                rows={2}
+                                className="min-h-16"
+                              />
+                            )}
+                          </Field>
+                          <Field
+                            label="Clients"
+                            optional
+                            className="md:col-span-2"
+                            error={e?.clients?.message}
+                            hint="Separate names with commas. Each one shows as a pill."
+                          >
+                            {(c) => <Input {...c} {...register(`experience.${i}.clients`)} maxLength={400} />}
+                          </Field>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p className="px-5 py-6 text-[0.9375rem] text-graphite md:px-6">
+                  No roles yet. The About page leaves the Experience section out.
+                </p>
+              )}
+              <div className="border-t border-ink/8 px-5 py-3.5 md:px-6">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    experience.append(
+                      { role: "", company: "", location: "", start: "", end: "", description: "", clients: "" },
+                      { shouldFocus: true },
+                    )
+                  }
+                  disabled={experience.fields.length >= MAX_EXPERIENCE}
+                >
+                  <Plus aria-hidden />
+                  Add role
+                </Button>
               </div>
             </Section>
 
@@ -222,13 +358,23 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
               />
             </Section>
 
-            <Section title="Location & time" description="Where you work from. The header shows it with your local time.">
+            <Section
+              title="Location & time"
+              description="Where you work from. The header shows it with your local time."
+            >
               <div className="grid gap-5 md:grid-cols-2">
                 <Field label="City" optional error={errors.location?.city?.message}>
                   {(c) => <Input {...c} {...register("location.city")} maxLength={80} autoComplete="address-level2" />}
                 </Field>
-                <Field label="Region" optional error={errors.location?.region?.message} hint="e.g. Kashmir. Shown after the city.">
-                  {(c) => <Input {...c} {...register("location.region")} maxLength={80} autoComplete="address-level1" />}
+                <Field
+                  label="Region"
+                  optional
+                  error={errors.location?.region?.message}
+                  hint="e.g. Kashmir. Shown after the city."
+                >
+                  {(c) => (
+                    <Input {...c} {...register("location.region")} maxLength={80} autoComplete="address-level1" />
+                  )}
                 </Field>
                 <Field label="Country" optional error={errors.location?.country?.message}>
                   {(c) => <Input {...c} {...register("location.country")} maxLength={80} autoComplete="country-name" />}
@@ -240,7 +386,13 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
                   hint="Two letters, e.g. IN. Used in search engines’ structured data."
                 >
                   {(c) => (
-                    <Input {...c} {...register("location.countryCode")} maxLength={2} autoComplete="country" className="w-24 uppercase" />
+                    <Input
+                      {...c}
+                      {...register("location.countryCode")}
+                      maxLength={2}
+                      autoComplete="country"
+                      className="w-24 uppercase"
+                    />
                   )}
                 </Field>
                 <Field
@@ -277,10 +429,20 @@ function DesignerForm({ settings, aside }: { settings: SettingsDTO; aside: React
 /** A text field with the browser's list of IANA zones as suggestions. */
 function TimeZoneInput(props: ComponentProps<typeof Input>) {
   const listId = `${props.id}-zones`;
-  const zones = useMemo(() => (typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : []), []);
+  const zones = useMemo(
+    () => (typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : []),
+    [],
+  );
   return (
     <>
-      <Input {...props} list={listId} maxLength={64} autoCapitalize="none" spellCheck={false} placeholder="e.g. Asia/Kolkata" />
+      <Input
+        {...props}
+        list={listId}
+        maxLength={64}
+        autoCapitalize="none"
+        spellCheck={false}
+        placeholder="e.g. Asia/Kolkata"
+      />
       <datalist id={listId}>
         {zones.map((zone) => (
           <option key={zone} value={zone} />
@@ -350,7 +512,9 @@ function AccountForm() {
       const { data } = await api.patch<AdminSession>("/api/profile", values);
       form.reset(accountValues(data));
       setShow(false);
-      toast.success(values.newPassword ? "Password changed. Other devices have been signed out." : "Sign-in details saved.");
+      toast.success(
+        values.newPassword ? "Password changed. Other devices have been signed out." : "Sign-in details saved.",
+      );
       // The sidebar shows the name and email from the server.
       router.refresh();
     } catch (error) {
@@ -368,7 +532,16 @@ function AccountForm() {
           {(c) => <Input {...c} {...register("name")} maxLength={80} autoComplete="name" />}
         </Field>
         <Field label="Email" required error={errors.email?.message} hint="You sign in with it.">
-          {(c) => <Input {...c} {...register("email")} type="email" autoComplete="username" autoCapitalize="none" spellCheck={false} />}
+          {(c) => (
+            <Input
+              {...c}
+              {...register("email")}
+              type="email"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+            />
+          )}
         </Field>
 
         <div className="space-y-5 border-t border-ink/8 pt-5">
@@ -386,8 +559,15 @@ function AccountForm() {
             </Field>
           )}
           {needsCurrent && (
-            <Field label="Current password" required error={errors.currentPassword?.message} hint="Needed to change your email or password.">
-              {(c) => <Input {...c} {...register("currentPassword")} type={passwordType} autoComplete="current-password" />}
+            <Field
+              label="Current password"
+              required
+              error={errors.currentPassword?.message}
+              hint="Needed to change your email or password."
+            >
+              {(c) => (
+                <Input {...c} {...register("currentPassword")} type={passwordType} autoComplete="current-password" />
+              )}
             </Field>
           )}
           <button

@@ -48,6 +48,8 @@ export function defaultSettings(): SettingsInput {
       description: s.description,
       exampleProject: s.exampleProject,
     })),
+    // No confirmed history in the original content: added from the dashboard.
+    experience: [],
     selectedWorkLimit: 6,
   };
 }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageLoader } from "@/components/layout/page-loader";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ContactDock } from "@/components/shared/contact-dock";
 import { CursorFollower } from "@/components/shared/cursor-follower";
 import { IntroController } from "@/components/shared/intro-controller";
 import { Providers } from "@/components/shared/providers";
@@ -48,6 +49,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter site={site} />
+        <ContactDock />
         <CursorFollower />
       </SiteProvider>
     </Providers>

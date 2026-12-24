@@ -49,8 +49,8 @@ const LAP = 52000;
 /** Server and browser print long floats differently; rounding keeps hydration in step. */
 const round = (v: number) => Math.round(v * 1000) / 1000;
 
-const ROLE = "A Visual Communication Designer from Kashmir.";
-const PITCH = "Creating bold visuals, distinctive packaging and impactful designs for digital and print.";
+const ROLE = "Visual designer from Kashmir.";
+const PITCH = "Bold packaging, print and digital design.";
 
 /**
  * About, second screen: the portrait on a signal disc with the disciplines
@@ -195,7 +195,7 @@ export function AboutHero({ name, headingLevel: Heading = "h2" }: { name: string
 
       {/* Introduction */}
       <div className="page-container relative z-20 pt-6 pb-14 md:absolute md:right-0 md:bottom-[10svh] md:w-[min(34vw,32rem)] md:max-w-none md:p-0 md:pr-(--page-x)">
-        <motion.p className="text-[clamp(1.0625rem,1.15vw,1.3125rem)] leading-[1.6] text-paper/85" {...inView(0.9)}>
+        <motion.p className="text-[clamp(1.0625rem,1.15vw,1.3125rem)] leading-[1.6] text-signal" {...inView(0.9)}>
           {ROLE} {PITCH}
         </motion.p>
         <motion.p

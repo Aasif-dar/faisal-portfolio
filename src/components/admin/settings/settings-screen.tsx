@@ -535,7 +535,7 @@ function SettingsForm({ settings }: { settings: SettingsDTO }) {
 }
 
 /** Move up, move down and remove, for one item of a list in the form. */
-function RowControls({
+export function RowControls({
   label,
   index,
   count,

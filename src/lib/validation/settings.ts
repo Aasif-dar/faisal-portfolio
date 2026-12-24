@@ -29,6 +29,19 @@ const serviceSchema = z.object({
   exampleProject: optionalText(140),
 });
 
+const experienceSchema = z.object({
+  role: z.string().trim().min(1, { error: "Enter the role." }).max(80),
+  company: z.string().trim().min(1, { error: "Enter the studio or company." }).max(80),
+  location: optionalText(80),
+  /** Optional: without it the site shows only “Present” or the end. */
+  start: optionalText(20),
+  /** Blank while it is the current role: the site shows “Present”. */
+  end: optionalText(20),
+  description: optionalText(300),
+  /** Comma separated; each name shows as a pill. */
+  clients: optionalText(400),
+});
+
 /** Flags the second and later items that repeat a key: they would collide on the site. */
 function unique<T>(key: (item: T) => string, field: string, message: string) {
   return (items: T[], ctx: z.RefinementCtx) => {
@@ -121,6 +134,7 @@ export const settingsSchema = z.object({
     .max(12)
     .superRefine(unique((service) => service.slug, "slug", "Another service already uses this anchor."))
     .default([]),
+  experience: z.array(experienceSchema).max(12).default([]),
   selectedWorkLimit: z.number().int().min(1).max(12).default(6),
 });
 

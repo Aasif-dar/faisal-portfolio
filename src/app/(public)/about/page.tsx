@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { AboutHero } from "@/components/about/about-hero";
 import { DesignIndex } from "@/components/about/design-index";
+import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import { KashmirHero } from "@/components/about/kashmir-hero";
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -9,7 +10,7 @@ import { ContactCta } from "@/components/home/contact-cta";
 import { PageTransition } from "@/components/shared/page-transition";
 import { ArrowLink } from "@/components/shared/pill-link";
 import { getProjectsBySlugs, getSelectedWork } from "@/lib/data/projects";
-import { getServices, getSiteProfile } from "@/lib/data/site";
+import { getExperience, getServices, getSiteProfile } from "@/lib/data/site";
 import { personJsonLd } from "@/lib/seo";
 import { withArticle } from "@/lib/site-profile";
 
@@ -24,7 +25,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const [site, services, selected] = await Promise.all([getSiteProfile(), getServices(), getSelectedWork()]);
+  const [site, services, selected, experience] = await Promise.all([
+    getSiteProfile(),
+    getServices(),
+    getSelectedWork(),
+    getExperience(),
+  ]);
   const examples = await getProjectsBySlugs(services.map((s) => s.exampleProject).filter(Boolean));
   const featured = selected.slice(0, 3);
 
@@ -54,6 +60,8 @@ export default async function AboutPage() {
             };
           })}
         />
+
+        <ExperienceTimeline items={experience.items} years={experience.years} />
 
         {featured.length > 0 && (
           <section aria-labelledby="about-work-title" className="page-container section-y">

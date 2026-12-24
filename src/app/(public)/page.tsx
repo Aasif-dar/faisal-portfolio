@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import type { FanCard } from "@/components/home/card-fan";
 import { PortfolioHero } from "@/components/home/portfolio-hero";
 import { ProjectCards } from "@/components/home/project-cards";
@@ -7,7 +8,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { PageTransition } from "@/components/shared/page-transition";
 import { getClients } from "@/lib/data/clients";
 import { getProjects, getSelectedWork } from "@/lib/data/projects";
-import { getServices, getSiteProfile } from "@/lib/data/site";
+import { getExperience, getServices, getSiteProfile } from "@/lib/data/site";
 import { toCardProject } from "@/lib/project-view";
 import { personJsonLd } from "@/lib/seo";
 import type { Project } from "@/types";
@@ -42,12 +43,13 @@ function wheelProjects(projects: Project[], selected: Project[]) {
 }
 
 export default async function HomePage() {
-  const [projects, selected, clients, site, services] = await Promise.all([
+  const [projects, selected, clients, site, services, experience] = await Promise.all([
     getProjects(),
     getSelectedWork(),
     getClients(),
     getSiteProfile(),
     getServices(),
+    getExperience(),
   ]);
 
   const covers: FanCard[] = wheelProjects(projects, selected).map((project) => ({
@@ -69,10 +71,16 @@ export default async function HomePage() {
 
   return (
     <PageTransition>
-      <JsonLd data={personJsonLd(site, services.map((s) => s.title))} />
+      <JsonLd
+        data={personJsonLd(
+          site,
+          services.map((s) => s.title),
+        )}
+      />
       <PortfolioHero intro={site.bio[0] || site.introduction} cards={covers} me={false} clients={clients} />
       {/* Nothing selected in the dashboard: the section is left out rather than shown empty. */}
       {boards.length > 0 && <ProjectCards projects={boards} total={projects.length} />}
+      <ExperienceTimeline items={experience.items} years={experience.years} />
     </PageTransition>
   );
 }
